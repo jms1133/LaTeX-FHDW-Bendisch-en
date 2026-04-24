@@ -1,0 +1,19 @@
+# Ignore LaTeX build folders and output
+/out/
+/tmp/
+latexbuild/
+
+# Ignore LaTeX cache files just in case they generate locally
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.toc
+*.run.xml
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
