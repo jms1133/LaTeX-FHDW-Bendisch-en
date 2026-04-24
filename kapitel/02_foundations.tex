@@ -1,0 +1,12 @@
+\section{Theoretical Foundations and State of the Art}
+
+\subsection{Definition of NILM and Data Resolution }
+A non-intrusive signature is the one that can be measured by passively observing the normal operation of the load7. Non-Intrusive Appliance Load Monitoring (NIALM) is a method that analyzes electrical signals from a single, central smart meter and can determine the energy consumption of specific appliances by recognizing the device’s changes in power consumption as its “signature”8. As Wojcik (2019 p.2) elaborates, this approach is defined as non-intrusive because the measure is conducted directly on the central meter, in contrast to intrusive systems where every appliance is monitored directly. 
+ Fig.2
+A critical distinction in NILM research is the sampling frequency of the recording Hardware, as it determines the type of characteristic values that can be extracted from the measured signals. While high-frequency systems (operating in the kHz range) can detect transient noise and harmonic frequency signatures, low-frequency systems are based on analysis of power changes between steady-states.9  
+ Fig.3
+The OBI Energy Tracker records data at five-minute intervals. This corresponds to a sampling frequency significantly below 1 Herz (approximately 0.0033 Hz), placing it well within the Low-Frequency (LF) category. This frequency might not be optimal to detect small appliances. Armel (2013 p.220) recommends frequencies from 1 minute to 1 second intervals to extract features from steady-state step changes and transitions in power. This contrasts with slower frequencies, such as 15-Minute to hourly frequencies, where algorithms cannot typically identify specific appliances, letting the possibilities to just observable patterns, such as specific load times of the day and overall consumption predictions10.
+\subsection{Problem Statement: Detecting High Loads in Low-Resolution Data}
+The primary challenge in Non-Intrusive Load Monitoring (NILM) for modern smart homes is the restricted resolution of commercially available smart meter data. Physical meters installed at the grid connection point typically provide low-frequency telemetry...
+
+\subsection{Scope: Focus on Residential 11 kW Wallboxes}

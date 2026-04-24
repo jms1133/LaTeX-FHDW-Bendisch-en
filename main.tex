@@ -1,0 +1,338 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[backend=biber, style=authoryear, maxcitenames=2]{biblatex}
+
+% Force the footnote to perfectly match the "Author (Year)" format
+\DeclareCiteCommand{\footcite}[\mkbibfootnote]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \printnames{labelname}%
+   \setunit{\addspace}%
+   \printtext[parens]{\printdate}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{tocloft}
+\usepackage{times}
+\usepackage{datetime}
+\usepackage{textcomp}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{wrapfig}
+\usepackage[acronym,toc]{glossaries}
+\usepackage[titletoc]{appendix}
+
+% FHDW Vorgaben
+\onehalfspacing
+\geometry{
+    a4paper,
+    left=4cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+\renewcommand{\cftsecfont}{\fontsize{16}{19.2}\selectfont}
+\renewcommand{\cftsubsecfont}{\fontsize{14}{16.8}\selectfont}
+\renewcommand{\cftsubsubsecfont}{\fontsize{12}{14.4}\selectfont}
+
+\addbibresource{quellen.bib}
+
+% Dieser Abschnitt dient zur Formatierung von JSON
+\lstdefinelanguage{json}{
+    basicstyle=\fontsize{10pt}{6pt}\selectfont\ttfamily,
+    numbers=none,
+    numberstyle=\small,
+    stepnumber=1,
+    numbersep=6pt,
+    showstringspaces=false,
+    breaklines=false,
+    frame=none,
+    backgroundcolor=\color{background},
+    literate=
+     *{0}{{{\color{numb}0}}}{1}
+      {1}{{{\color{numb}1}}}{1}
+      {2}{{{\color{numb}2}}}{1}
+      {3}{{{\color{numb}3}}}{1}
+      {4}{{{\color{numb}4}}}{1}
+      {5}{{{\color{numb}5}}}{1}
+      {6}{{{\color{numb}6}}}{1}
+      {7}{{{\color{numb}7}}}{1}
+      {8}{{{\color{numb}8}}}{1}
+      {9}{{{\color{numb}9}}}{1}
+      {:}{{{\color{punct}{:}}}}{1}
+      {,}{{{\color{punct}{,}}}}{1}
+      {\{}{{{\color{delim}{\{}}}}{1}
+      {\}}{{{\color{delim}{\}}}}}{1}
+      {[}{{{\color{delim}{[}}}}{1}
+      {]}{{{\color{delim}{]}}}}{1},
+}
+
+% Dieser Abschnitt dient zur Formatierung von XML
+\lstdefinelanguage{XML}
+{
+    basicstyle=\fontsize{9pt}{2pt}\ttfamily,
+    morestring=[b]",
+    moredelim=[s][\color{blue}]{<}{\ },
+    moredelim=[s][\color{blue}]{</}{>},
+    moredelim=[l][\color{blue}]{/>},
+    moredelim=[l][\color{blue}]{>},
+    stringstyle=\color{black},
+    identifierstyle=\color{red}
+}
+
+% Dieser Abschnitt dient zur Formatierung von YAML
+\lstdefinelanguage{YAML}{
+    basicstyle=\fontsize{10pt}{4pt}\ttfamily,
+    keywords={true,false,null,y,n},
+    keywordstyle=\color{darkgray}\bfseries,
+    morecomment=[l]{\#},
+    commentstyle=\color{darkgray}\ttfamily,
+    stringstyle=\color{darkgray}\ttfamily,
+    moredelim=[l][\color{darkgray}]{\&},
+    moredelim=**[il][\color{darkgray}]{\:},
+    literate={:}{{{\color{darkgray}:}}}1,
+    morestring=[b]',
+    morestring=[b]"
+}
+\colorlet{numb}{magenta} % Farbe für Zahlen
+\colorlet{punct}{red} % Farbe für Punkte
+\colorlet{delim}{darkgray} % Farbe für Trennzeichen
+\colorlet{background}{white} % Hintergrundfarbe
+
+% Fußnoten für Zitate
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    frame=single
+}
+
+% Name der Überschrift für Listings
+\renewcommand{\lstlistlistingname}{Listingverzeichnis}
+
+% Das Titelblatt
+\renewcommand{\maketitle}{
+    \begin{center}
+        \includegraphics[width=250px]{bilder/fhdw-logo}
+        \vspace{1cm}
+
+        \textbf{\large Fachhochschule der Wirtschaft} \\
+        \textbf{\large -FHDW-} \\
+        \textbf{\large Bergisch Gladbach} \\
+        \vspace{1cm}
+        \textbf{\huge Praxisarbeit}
+
+        \vspace{1cm}
+
+        \begin{spacing}{1.5}
+        \textbf{\huge Non-Intrusive Load Monitoring (NILM) in Smart Home Ecosystems: A Rule-Based Approach to EV Detection }
+        \end{spacing}
+
+        \vspace{1cm}
+
+        \textbf{\large Examiner:} \\
+        \textbf{\large Roman Bendisch} \\
+
+        \vspace{1cm}
+
+        \textbf{\large Verfasser:} \\
+        \textbf{\large Edgar Julian Morales Serrano} \\
+        \textbf{\large Pastoratsstr. 11} \\
+        \textbf{\large 50997 Köln}
+
+        \vspace{1cm}
+
+        \textbf{\large Angewandte- oder Wirtschaftsinformatik} \\
+
+        \vspace{1cm}
+
+        \textbf{\large Eingereicht am:} \\
+        \textbf{\large March 23rd, 2026}
+    \end{center}
+}
+
+% Abkürzungen im Abkürzungsverzeichnis
+\newacronym{json}{JSON}{JavaScript Object Notation}
+\newacronym{yaml}{YAML}{Yet Another Markup Language}
+\newacronym{xml}{XML}{eXtensible Markup Language}
+
+\renewcommand{\acronymname}{Abkürzungsverzeichnis}
+\makeglossaries
+
+\begin{document}
+
+    \title{}
+    \author{}
+    \date{}
+
+    \maketitle
+    \thispagestyle{empty}
+    \newpage
+    \thispagestyle{empty}
+
+    \section*{Abstract}
+
+    Hier steht ein "`Abstract"'. Ein Abstract ist eine kurze Zusammenfassung des Inhalts einer wissenschaftlichen Arbeit und dient dazu, dem Leser einen schnellen Überblick über die wichtigsten Aspekte der Arbeit zu verschaffen, ohne dass er die gesamte Arbeit lesen muss. In der Regel beginnt ein Abstract mit einer kurzen Einführung in das Thema sowie der Fragestellung, die behandelt wird. Darauf folgt die Zielsetzung der Arbeit, also die spezifische Forschungsfrage, die im Fokus steht. Anschließend werden die angewandten Methoden oder Ansätze beschrieben, die genutzt wurden, um das Ziel zu erreichen oder die Fragestellung zu beantworten. Im nächsten Schritt fasst das Abstract die wichtigsten Ergebnisse oder Erkenntnisse zusammen. Abschließend erfolgt eine kurze Diskussion der Schlussfolgerungen und der Implikationen, die sich aus den Ergebnissen ergeben. Ein Abstract ist in der Regel auf 150 bis 250 Wörter begrenzt und wird häufig in der dritten Person formuliert. Es sollte klar und präzise sein, um dem Leser eine schnelle Entscheidung darüber zu ermöglichen, ob die Arbeit für ihn relevant ist.
+    
+    \newpage
+
+    \tableofcontents
+    \thispagestyle{empty}
+    \newpage
+
+    \listoffigures
+    \lstlistoflistings
+    \thispagestyle{empty}
+    \newpage
+
+    \printglossaries
+    \newpage
+
+    \setcounter{page}{1}
+    \pagestyle{plain}
+
+    \input{kapitel/01_introduction.tex}
+    \newpage
+    
+    \input{kapitel/02_foundations.tex}
+    \newpage
+    
+    \input{kapitel/03_methodology.tex}
+    \newpage
+
+    \printbibliography[title={Literaturverzeichnis}, nottype=misc]
+
+    \section{Beispiele für die Nutzung gewisser Komponenten}\label{sec:einleitung}
+
+    \subsection{Anführungszeichen}\label{subsec:anfuehrungszeiche}
+
+    Anführungszeichen kann man "`so"' nutzen.
+
+    \subsection{Zitate}\label{subsec:zitate}
+
+    Internetquellen könne so zitiert werden. \textsuperscript{\cite{example_cite_url}} Bücher Zitert man so. \textsuperscript{\cite{example_cite_book} S.24}
+
+    \subsection{Abkürzungen}\label{subsec:abkuerzungen}
+
+    Abkürzungen kann so so nutzen, wie hier zum Beispiel \acrshort{json}.
+
+    \subsection{Gefettete Schrift}\label{subsec:gefettete_schrift}
+
+    Gefettete Schrift kann \textbf{so genutzt werden}. 
+
+    \subsection{Zeilenumbruch}\label{subsec:zeilenumbruch}
+
+    Ein Zeilenumbruch kann man mit \textbackslash\textbackslash realisiert werden
+
+    \subsection{Seitenumbruch}\label{subsec:seitenumbruch}
+
+    Ein Seitenumbruch kann man mit \textbackslash newpage realisiert werden
+
+    \subsection{Schreibmaschinen Schrift}\label{subsec:schreibmaschinen_schrift}
+
+    Diese Schrift kann genutzt werden, um zum Beispiel Links heraus zu stellen: \\
+    \texttt{https://\textcolor{red}{config}.example.com/v2/boot?q=\%7B\%22client\%22\%3A\%22}
+
+    \subsection{Listen}\label{subsec:liste}
+
+    \begin{itemize}
+        \item Das ist \textbf{Item 1} einer Liste
+        \item Das ist \textbf{Item 2} einer Liste
+        \item Das ist \textbf{Item 3} einer Liste
+    \end{itemize}
+
+    \subsection{Bilder einbetten}\label{subsec:bilder_einbetten}
+
+    Bilder kann man wie folgt einbetten:
+
+    % \includegraphics[width=\textwidth]{bilder/example-image} % Auskommentiert für fehlerfreien Testlauf
+    \captionof{figure}{Beispielbeschreibung (eigene Darstellung)}
+    \label{label-of-example-image}
+
+    Am besten immer mit "` (eigene Darstellung) "' versehen, falls ihr selbst der Autor des Bildes seid, sonst Quelle angeben.
+
+    \subsection{JSON einbetten}\label{subsec:json_einbetten}
+    
+        \begin{lstlisting}[language=json,label={lst:lstlisting1}, caption=Beispiel: JSON einbinden]
+    {
+     "ops": [
+        {
+         "insert": "\n",
+         "attributes": {
+            "header": 2
+         }
+        }
+     ]
+    }
+        \end{lstlisting}
+
+    \subsection{XML einbetten}\label{subsec:xml_einbetten}
+
+    \begin{lstlisting}[language=XML,label={lst:lstlisting2}, caption=Beispiel: XML einbetten]
+        <sv:node sv:name="anker">
+          <sv:property sv:name="jcr:primaryType" sv:type="Name">
+            <sv:value>mgnl:folder</sv:value>
+          </sv:property>
+        </sv:node>
+    \end{lstlisting}%
+
+    \subsection{YAML einbetten}\label{subsec:xyaml_einbetten}
+
+    \begin{lstlisting}[language=YAML,label={lst:lstlisting3}, caption=Beispiel: YAML einbetten]
+    test-seite:
+        contentGroup: '96c10e96-9d68-4004-bf1c-6ce0bd8a7487'
+        contentId: 'COC_000'
+        description: 'beispiel seo beschreibung'
+        ignoreInBreadcrumb: false
+    \end{lstlisting}
+
+    \subsection{Referenzen}\label{subsec:referenzen}
+
+    Eine Referenzierung ist sowohl auf eine Absatz (\autoref{sec:einleitung}), als auch auf einzelne Bilder (\autoref{label-of-example-image}) möglich.
+    Wichtig ist nur, das Label anzugeben.
+
+    \newpage
+    \printbibliography[title={Literaturverzeichnis}, nottype=misc]
+    \newpage 
+    \thispagestyle{empty} 
+
+    \begin{appendix}
+        \addtocontents{toc}{\protect\bigskip\protect\noindent{\bfseries \Large Anhangverzeichnis}\protect\par}
+
+        \section{Beispiel Anhang}\label{sec:beispiel-anhang}
+        \includegraphics[width=0.9\textwidth]{bilder/example-image.png}
+        \caption{Das ist die Beschreibung des Beispiel Anhangs (eigene Darstellung)}
+        \label{fig:beispiel-anhang-bild}
+        \newpage
+
+        \section{Ehrenwörtliche Erklärung}\label{sec:ehrenwortliche-erklarung}
+
+        Hiermit erkläre ich, dass ich die vorliegende Praxisarbeit selbstständig angefertigt habe.
+        Es wurden nur die in der Arbeit ausdrücklich benannten Quellen und Hilfsmittel benutzt.
+        Wörtlich oder sinngemäß übernommenes Gedankengut habe ich als solches kenntlich gemacht.
+        Diese Arbeit hat in gleicher oder ähnlicher Form noch keiner Prüfungsbehörde vorgelegen.
+
+        \vspace{2cm} 
+
+        \vspace{1.5cm} 
+        \makebox[2.5in]{}
+        \hfill
+        \makebox[2.5in]{Musterhausen, den \today}
+        \\
+        \makebox[2.5in]{\hrulefill} 
+        \hfill 
+        \makebox[2.5in]{\hrulefill} 
+        \\
+        \makebox[2.5in][c]{(Unterschrift)} 
+        \hfill 
+        \makebox[2.5in]{(Datum)} 
+    \end{appendix}
+
+\end{document}

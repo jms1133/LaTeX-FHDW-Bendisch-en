@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  latex:
+    image: blang/latex:ctanfull
+    volumes:
+      - .:/data
+    working_dir: /data
+    command: >
+      sh -c "
+        set -e &&
+        mkdir -p /tmp/latexbuild out &&
+        pdflatex -shell-escape -halt-on-error -output-directory=/tmp/latexbuild main.tex &&
+        biber --input-directory=/tmp/latexbuild --output-directory=/tmp/latexbuild main &&
+        (makeglossaries -d /tmp/latexbuild main || true) &&
+        pdflatex -shell-escape -halt-on-error -output-directory=/tmp/latexbuild main.tex &&
+        pdflatex -shell-escape -halt-on-error -output-directory=/tmp/latexbuild main.tex &&
+        cp /tmp/latexbuild/main.pdf out/main.pdf
+      "

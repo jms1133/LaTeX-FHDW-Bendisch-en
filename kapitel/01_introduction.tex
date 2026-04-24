@@ -1,0 +1,39 @@
+\section{Introduction}
+
+\subsection{Motivation: Smart Home Strategy and the Need for Grid Visibility}
+Traditionally recognized as a leading European DIY, home improvement retailer, OBI is actively expanding its service portfolio into the digital and smart home sectors. 
+The OBI Energy Tracker represents a significant milestone in this strategic shift, serving as the first proprietary smart hardware device developed entirely by the company. 
+The primary objective of this initiative is to enhance the conventional retail experience by offering customers advanced, data-driven services that address the growing complexities of modern residential energy management.
+
+By installing the Energy Tracker, customers gain direct access to real-time energy analytics natively within the existing OBI mobile application. 
+From a business perspective, this hardware-to-software ecosystem significantly increases daily customer interaction with the OBI digital platform. 
+It fosters long-term user retention and successfully opens entirely new technological market segments for a company historically focused on physical hardware.
+
+Beyond corporate strategy, the fundamental purpose of developing an Appliance Load Monitoring (ALM) system is to empower consumers with precise, appliance-level consumption data. 
+As \textcite[cf.][p. 1 f.]{wojcik_nonintrusive_2019} emphasize, providing this transparency is a crucial driver for energy efficiency, leading directly to reduced overall electricity consumption and less environmental pollution. 
+Furthermore, obtaining information about the most energy-consuming appliances enables active load management.
+This allows users to shift heavy electrical loads to periods when there is an excess of renewable energy in the power grid.
+
+The most straightforward method to achieve this visibility is Intrusive Appliance Load Monitoring (IALM), which requires equipping every individual device with a dedicated hardware meter\footcite[cf.][p. 2]{wojcik_nonintrusive_2019}. 
+However, for a consumer product designed for mass market adoption, requiring users to purchase and install dedicated sub-meters is prohibitively expensive and often requires professional electricians. 
+Therefore, a software-based, non-intrusive approach is highly preferred. 
+
+With the rapid adoption of Electric Vehicles (EV) across Europe, home charging has quickly become one of the most significant and cost-intensive residential loads. 
+The International Energy Agency projects that EVs will account for more than 4\% of total European electricity demand by 2030\footcite[cf.][p. 152]{international_energy_agency_global_2025}. 
+Consequently, customers increasingly demand transparency regarding their charging behavior and associated costs. 
+Developing a Non-Intrusive Load Monitoring (NILM) algorithm to detect EV charging directly from the main meter data is therefore not just a technical challenge, but a critical commercial requirement to unlock the full sustainability and business value of OBI's new smart home ecosystem. 
+
+%Fig.1
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{bilder/obi-tracker.jpg}
+    \caption{The OBI Energy Tracker reading unit attached to a residential smart meter. This optical sensor provides the critical baseline energy data necessary for load disaggregation and EV detection.}
+    \label{fig:obi_tracker}
+\end{figure}
+
+\subsection{Problem Statement: Detecting High Loads in Low-Resolution Data}
+The primary challenge in Non-Intrusive Load Monitoring (NILM) for modern smart homes is the restricted resolution of commercially available smart meter data. Physical meters installed at the grid connection point typically provide low-frequency telemetry...
+
+\subsection{Scope: Focus on Residential 11 kW Wallboxes}
+To ensure high detection reliability and direct commercial viability for the OBI Energy Tracker, the scope of this thesis is strictly limited to the disaggregation of three-phase Electric Vehicle (EV) charging sessions operating at a rated power of 11 kW...
+\cite[cf.][p. 1 f.]{wojcik_nonintrusive_2019}
